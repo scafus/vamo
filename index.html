@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" data-page="map">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VAMO. Карта района</title>
+  <meta name="description" content="VAMO: футбол, баскет, бои, волейбол и скейт на карте одного района. Демо-магазин для портфолио.">
+  <meta name="theme-color" content="#f6eddc">
+  <link rel="icon" type="image/png" sizes="96x96" href="/vamo/favicon-96.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 4h9l5 14 5-14h9L20 29h-8z' fill='%232b2420'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VAMO">
+  <meta property="og:title" content="VAMO">
+  <meta property="og:description" content="VAMO: футбол, баскет, бои, волейбол и скейт на карте одного района. Демо-магазин для портфолио.">
+  <meta property="og:url" content="https://scafus.github.io/vamo/">
+  <meta property="og:image" content="https://scafus.github.io/vamo/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карта района VAMO: футбольное поле, баскетбольная площадка, ринг, пляж и скейт-парк">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/vamo/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VAMO">
+  <link rel="preload" href="/vamo/fonts/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function (d) { // вернулись со страницы: карту не показываем, пока камера не встанет у того же места. Под ней та же кремовая бумага
+      try { history.scrollRestoration = 'manual'; if (sessionStorage.getItem('vamo-from') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('rise'); setTimeout(function () { d.classList.remove('rise'); }, 2500); } } catch (e) { /* покажем сразу */ }
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="/vamo/assets/index-BE59gH8m.js"></script>
+  <link rel="modulepreload" crossorigin href="/vamo/assets/picture-GWBC0qGy.js">
+  <link rel="modulepreload" crossorigin href="/vamo/assets/paint-BKkPsIo6.js">
+  <link rel="stylesheet" crossorigin href="/vamo/assets/picture-Bd8aEins.css">
+  <link rel="stylesheet" crossorigin href="/vamo/assets/index-DM-ni_OU.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">VAMO</h1>
+    <div class="lang" role="group" aria-label="Язык" data-label="langLabel">
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+    </div>
+    <button class="bag" type="button" aria-haspopup="dialog"><span data-t="bag">Корзина</span> <span class="bag__n">0</span></button>
+  </header>
+
+  <main class="map">
+    <nav class="world" aria-label="Карта района" data-label="placesLabel" data-full="/vamo/map/full.webp">
+      <picture class="world__pencil"><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/vamo/map/pencil.webp" width="2304" height="1536" alt="" fetchpriority="high" decoding="async"></picture>
+      <ul class="places">
+        <li class="place place--foot" data-page="football" data-box="468 243 783 473" data-paint="/vamo/map/foot.webp" data-flow="/vamo/map/foot-flow.webp" style="--x:468;--y:243;--w:783;--h:473;--end:#19b2ab">
+          <img class="place__pencil" src="/vamo/map/foot-pencil.webp" width="783" height="473" alt="" loading="lazy" decoding="async"><canvas class="place__paint" aria-hidden="true"></canvas>
+          <a class="place__link" href="football.html" aria-labelledby="name-foot"></a><span class="place__name" id="name-foot" data-t="toFootball">Футбол</span>
+        </li>
+        <li class="place place--basket" data-page="basket" data-box="888 46 382 332" data-paint="/vamo/map/basket.webp" data-flow="/vamo/map/basket-flow.webp" style="--x:888;--y:46;--w:382;--h:332;--end:#e57c3e">
+          <img class="place__pencil" src="/vamo/map/basket-pencil.webp" width="382" height="332" alt="" loading="lazy" decoding="async"><canvas class="place__paint" aria-hidden="true"></canvas>
+          <a class="place__link" href="basket.html" aria-labelledby="name-basket"></a><span class="place__name" id="name-basket" data-t="toBasket">Баскет</span>
+        </li>
+        <li class="place place--fight" data-page="fights" data-box="1259 55 274 300" data-paint="/vamo/map/fight.webp" data-flow="/vamo/map/fight-flow.webp" style="--x:1259;--y:55;--w:274;--h:300;--end:#0d0a09">
+          <img class="place__pencil" src="/vamo/map/fight-pencil.webp" width="274" height="300" alt="" loading="lazy" decoding="async"><canvas class="place__paint" aria-hidden="true"></canvas>
+          <a class="place__link" href="fights.html" aria-labelledby="name-fight"></a><span class="place__name" id="name-fight" data-t="toFights">Бои</span>
+        </li>
+        <li class="place place--volley" data-page="volley" data-box="0 412 379 292" data-paint="/vamo/map/volley.webp" data-flow="/vamo/map/volley-flow.webp" style="--x:0;--y:412;--w:379;--h:292;--end:#f3b79f">
+          <img class="place__pencil" src="/vamo/map/volley-pencil.webp" width="379" height="292" alt="" loading="lazy" decoding="async"><canvas class="place__paint" aria-hidden="true"></canvas>
+          <a class="place__link" href="volley.html" aria-labelledby="name-volley"></a><span class="place__name" id="name-volley" data-t="toVolley">Волейбол</span>
+        </li>
+        <li class="place place--skate" data-page="skate" data-box="256 469 465 359" data-paint="/vamo/map/skate.webp" data-flow="/vamo/map/skate-flow.webp" style="--x:256;--y:469;--w:465;--h:359;--end:#fcc42c">
+          <img class="place__pencil" src="/vamo/map/skate-pencil.webp" width="465" height="359" alt="" loading="lazy" decoding="async"><canvas class="place__paint" aria-hidden="true"></canvas>
+          <a class="place__link" href="skate.html" aria-labelledby="name-skate"></a><span class="place__name" id="name-skate" data-t="toSkate">Скейт</span>
+        </li>
+      </ul>
+    </nav>
+    <div class="note" role="status"></div>
+  </main>
+  <template id="note"><button class="note__in" type="button"><img src="/vamo/map/dezin-avatar.webp" width="112" height="112" alt=""><span class="note__say"><b>Dezin</b> <small></small><span class="note__text"></span></span></button></template>
+  <i class="veil" aria-hidden="true"></i>
+
+  <dialog class="cart" aria-labelledby="cart-title">
+    <div class="cart__in">
+      <div class="cart__top"><h2 id="cart-title" data-t="bag">Корзина</h2><button class="icon" type="button" data-close data-label="close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
+      <ul class="cart__list"></ul>
+      <div class="cart__empty"><p data-t="empty"></p><button class="btn" type="button" data-close data-t="toGoods"></button></div>
+      <div class="cart__sum"><div class="cart__total"><span data-t="total"></span><p class="price" id="total"></p></div><p data-t="cartDemo"></p></div>
+    </div>
+  </dialog>
+  <p class="sr" id="live" aria-live="polite"></p>
+</body>
+</html>

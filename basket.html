@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru" data-page="basket">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VAMO. Баскет</title>
+  <meta name="description" content="Мяч, кольцо, сетка-цепь и всё для площадки. Демо-магазин для портфолио.">
+  <meta name="theme-color" content="#f6eddc">
+  <link rel="icon" type="image/png" sizes="96x96" href="/vamo/favicon-96.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 4h9l5 14 5-14h9L20 29h-8z' fill='%232b2420'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VAMO">
+  <meta property="og:title" content="VAMO">
+  <meta property="og:description" content="Мяч, кольцо, сетка-цепь и всё для площадки. Демо-магазин для портфолио.">
+  <meta property="og:url" content="https://scafus.github.io/vamo/basket.html">
+  <meta property="og:image" content="https://scafus.github.io/vamo/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карта района VAMO: футбольное поле, баскетбольная площадка, ринг, пляж и скейт-парк">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/vamo/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VAMO">
+  <link rel="preload" href="/vamo/fonts/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function (d) {
+      try { if (sessionStorage.getItem('vamo-dive')) d.classList.add('dive'); sessionStorage.removeItem('vamo-dive'); } catch (e) { /* пришли не с карты */ }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.WebGLRenderingContext || (location.hash && location.hash !== '#top')) return d.classList.add('ready');
+      d.classList.add('intro');
+      try { history.scrollRestoration = 'manual'; } catch (e) { /* не страшно */ }
+      // Пропуск входа: только нарочно. Обновление страницы, зажатая клавиша и инерция колеса не считаются
+      window.vamoSkip = function (e) {
+        if (e.type === 'keydown') return !(e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(F\d+|Shift|Control|Alt|Meta|AltGraph|CapsLock)$/.test(e.key));
+        return e.type !== 'wheel' || (Math.abs(e.deltaY) > 3 && performance.now() > 500);
+      };
+      ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { addEventListener(n, function (e) { if (d.classList.contains('intro') && window.vamoSkip(e)) d.classList.remove('intro'); }, { passive: true }); });
+      var left = 14, timer = setInterval(function () { // запасной выход, если код страницы не загрузился
+        if (!d.classList.contains('intro')) return clearInterval(timer);
+        if (!document.hidden && --left <= 0) d.classList.remove('intro');
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="/vamo/assets/basket-BZaFDf1W.js"></script>
+  <link rel="modulepreload" crossorigin href="/vamo/assets/picture-GWBC0qGy.js">
+  <link rel="modulepreload" crossorigin href="/vamo/assets/preload-helper-CBtYCYH-.js">
+  <link rel="stylesheet" crossorigin href="/vamo/assets/picture-Bd8aEins.css">
+  <link rel="stylesheet" crossorigin href="/vamo/assets/preload-helper-Q_QDZXUA.css">
+  <link rel="stylesheet" crossorigin href="/vamo/assets/basket-CTt4HEhz.css">
+</head>
+<body>
+  <a class="sr" href="#goods" data-t="skip">К товарам</a>
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="VAMO, на карту района" data-label="toMap">VAMO</a>
+    <nav class="pages" aria-label="Страницы" data-label="pagesLabel"><a href="football.html" data-t="toFootball">Футбол</a><a href="basket.html" aria-current="page" data-t="toBasket">Баскет</a><a href="fights.html" data-t="toFights">Бои</a><a href="volley.html" data-t="toVolley">Волейбол</a><a href="skate.html" data-t="toSkate">Скейт</a></nav>
+    <div class="lang" role="group" aria-label="Язык" data-label="langLabel">
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+    </div>
+    <button class="bag" type="button" aria-haspopup="dialog"><span data-t="bag">Корзина</span> <span class="bag__n">0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 class="hero__word" data-t="word">БАСКЕТ</h1>
+      <div class="ball hero__ball"><i class="ball__shadow"></i><img class="ball__img" src="/vamo/basket/ball-1000.webp" srcset="/vamo/basket/ball-640.webp 640w, /vamo/basket/ball-1000.webp 1000w" sizes="(max-width: 760px) min(60vw, 44svh), (max-aspect-ratio: 1/1) min(76vw, 44svh), min(50svh, 34vw)" width="1000" height="1025" alt="Мяч VAMO: молочные и терракотовые панели, золотые швы и узор из цепей" data-alt="ballAlt" fetchpriority="high" decoding="sync"></div>
+      <p class="hero__say" data-t="say">Мяч VAMO, размер 7. Пять обедов, и площадка твоя.</p>
+      <div class="hero__buy"><p class="price" data-price="ball"></p><button class="btn" type="button" data-add="bball" data-t="buyBall">Мяч в корзину</button></div>
+      <picture class="first" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <source data-frame="w210" media="(min-aspect-ratio: 195/100)" srcset="/vamo/basket/first-w210.webp">
+        <source data-frame="w178" media="(min-aspect-ratio: 169/100)" srcset="/vamo/basket/first-w178.webp">
+        <source data-frame="w160" media="(min-aspect-ratio: 146/100)" srcset="/vamo/basket/first-w160.webp">
+        <source data-frame="w133" media="(min-aspect-ratio: 120/100)" srcset="/vamo/basket/first-w133.webp">
+        <source data-frame="w110" media="(min-aspect-ratio: 1/1)" srcset="/vamo/basket/first-w110.webp">
+        <source data-frame="t090" media="(min-aspect-ratio: 80/100)" srcset="/vamo/basket/first-t090.webp">
+        <source data-frame="t072" media="(min-aspect-ratio: 64/100)" srcset="/vamo/basket/first-t072.webp">
+        <source data-frame="t057" media="(min-aspect-ratio: 52/100)" srcset="/vamo/basket/first-t057.webp">
+        <img src="/vamo/basket/first-t047.webp" alt="" fetchpriority="high" decoding="sync">
+      </picture>
+      <canvas class="stage" aria-hidden="true" data-crouch="/vamo/basket/crouch.webp" data-throw="/vamo/basket/throw.webp"></canvas>
+    </section>
+
+    <section class="goods" id="goods">
+      <h2 data-t="goods">Собери себе двор</h2>
+      <ul class="grid"></ul>
+    </section>
+
+    <section class="seven">
+      <p class="seven__n" aria-hidden="true">7</p>
+      <div class="seven__ball"><i class="ball__shadow"></i><img src="/vamo/basket/ball-1000.webp" srcset="/vamo/basket/ball-640.webp 640w, /vamo/basket/ball-1000.webp 1000w" sizes="(max-width: 760px) 74vw, min(37vw, 74svh)" width="1000" height="1025" alt="" loading="lazy" decoding="async"></div>
+      <div class="seven__body">
+        <h2 data-t="sevenTitle">Семёрка. Взрослая</h2>
+        <p data-t="sevenText"></p>
+        <div class="seven__buy"><p class="price" data-price="ball"></p><button class="btn" type="button" data-add="bball" data-t="buyBall">Мяч в корзину</button></div>
+      </div>
+    </section>
+
+    <section class="court" id="court">
+      <canvas class="court__ground" aria-hidden="true"></canvas><canvas class="court__chalk" aria-hidden="true"></canvas>
+      <div class="court__head"><h2 data-t="courtTitle">Нарисуй площадку</h2><p data-t="courtText"></p></div>
+      <div class="court__board" role="img" data-label="boardAlt"></div>
+      <div class="court__tools">
+        <div class="sticks" role="group" data-label="chalkLabel">
+          <button type="button" class="stick" data-chalk="milk" aria-pressed="true"><i></i><span data-t="milk"></span></button>
+          <button type="button" class="stick stick--clay" data-chalk="clay" aria-pressed="false"><i></i><span data-t="clay"></span></button>
+        </div>
+        <button type="button" class="wipe" disabled data-t="wipe">Стереть</button>
+        <p class="court__hint" data-t="hint"></p>
+      </div>
+      <div class="court__buy">
+        <img src="/vamo/goods/chalk-cut.webp" width="900" height="900" alt="" loading="lazy" decoding="async">
+        <h3 data-t="chalkName"></h3>
+        <p class="price" data-price="chalk"></p>
+        <button class="btn" type="button" data-add="chalk" data-t="buyChalk">Мелки в корзину</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__demo" data-t="demo"></p>
+    <p class="footer__next" data-t="next"></p>
+    <p class="footer__logo" aria-hidden="true">VAMO</p>
+  </footer>
+
+  <dialog class="cart" aria-labelledby="cart-title">
+    <div class="cart__in">
+      <div class="cart__top"><h2 id="cart-title" data-t="bag">Корзина</h2><button class="icon" type="button" data-close data-label="close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
+      <ul class="cart__list"></ul>
+      <div class="cart__empty"><p data-t="empty"></p><a class="btn" href="#goods" data-close data-t="toGoods"></a></div>
+      <div class="cart__sum"><div class="cart__total"><span data-t="total"></span><p class="price" id="total"></p></div><p data-t="cartDemo"></p></div>
+    </div>
+  </dialog>
+  <p class="sr" id="live" aria-live="polite"></p>
+</body>
+</html>
